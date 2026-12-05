@@ -19,12 +19,25 @@ window.KY_YEU = {
 
   // Mỗi bạn một dòng: { ten: 'Họ tên', biet: 'Biệt danh', cau: 'Câu nói', anh: 'anh/ten-file.jpg' }
   // Ảnh ngày bé của các bạn, lấy từ bảng ảnh #E2327_THCSBINHMINH. Xếp theo tên.
+  // Hiện kiểu thẻ ảnh (ảnh to, tên dưới ảnh). Muốn ảnh tròn nhỏ như cũ thì xoá dòng kieuThanhVien.
+  kieuThanhVien: 'the',
   thanhVien: [
+    { ten: 'An', biet: '', cau: '', anh: 'anh/an.jpg' },
+    { ten: 'Phương Anh', biet: '', cau: '', anh: 'anh/phuong-anh.jpg' },
+    { ten: 'Tuấn Anh', biet: '', cau: '', anh: 'anh/tuan-anh.jpg' },
     { ten: 'G. Bảo', biet: '', cau: '', anh: 'anh/g-bao.jpg' },
     { ten: 'Ngọc Bảo', biet: '', cau: '', anh: 'anh/ngoc-bao.jpg' },
+    { ten: 'Châu', biet: '', cau: '', anh: 'anh/chau.jpg' },
     { ten: 'Chiến', biet: '', cau: '', anh: 'anh/chien.jpg' },
+    { ten: 'Cường', biet: '', cau: '', anh: 'anh/cuong.jpg' },
+    { ten: 'Hải Dũng', biet: '', cau: '', anh: 'anh/hai-dung.jpg' },
+    { ten: 'T. Dũng', biet: '', cau: '', anh: 'anh/t-dung.jpg' },
+    { ten: 'A. Dương', biet: '', cau: '', anh: 'anh/a-duong.jpg' },
     { ten: 'Hà Dương', biet: '', cau: '', anh: 'anh/ha-duong.jpg' },
+    { ten: 'N. Dương', biet: 'MVP số 7', cau: '', anh: 'anh/n-duong.jpg' },
+    { ten: 'K. Hà', biet: '', cau: '', anh: 'anh/k-ha.jpg' },
     { ten: 'Ngân Hà', biet: '', cau: '', anh: 'anh/ngan-ha.jpg' },
+    { ten: 'Minh Hải', biet: '', cau: '', anh: 'anh/minh-hai.jpg' },
     { ten: 'N. Hải', biet: '', cau: '', anh: 'anh/n-hai.jpg' },
     { ten: 'V. Hải', biet: '', cau: '', anh: 'anh/v-hai.jpg' },
     { ten: 'N. Hiền', biet: '', cau: '', anh: 'anh/n-hien.jpg' },
@@ -32,14 +45,29 @@ window.KY_YEU = {
     { ten: 'Hiếu', biet: '', cau: '', anh: 'anh/hieu.jpg' },
     { ten: 'Hoàng', biet: '', cau: '', anh: 'anh/hoang.jpg' },
     { ten: 'Huyền', biet: '', cau: '', anh: 'anh/huyen.jpg' },
+    { ten: 'M. Khanh', biet: '', cau: '', anh: 'anh/m-khanh.jpg' },
     { ten: 'Ngân Khánh', biet: '', cau: '', anh: 'anh/ngan-khanh.jpg' },
+    { ten: 'V. Khánh', biet: '', cau: '', anh: 'anh/v-khanh.jpg' },
+    { ten: 'Khôi', biet: '', cau: '', anh: 'anh/khoi.jpg' },
+    { ten: 'Kiệt', biet: '', cau: '', anh: 'anh/kiet.jpg' },
     { ten: 'Đức Lâm', biet: '', cau: '', anh: 'anh/duc-lam.jpg' },
     { ten: 'Nhật Mai', biet: '', cau: '', anh: 'anh/nhat-mai.jpg' },
+    { ten: 'Tuấn Minh', biet: '', cau: '', anh: 'anh/tuan-minh.jpg' },
+    { ten: 'Vũ Minh', biet: '', cau: '', anh: 'anh/vu-minh.jpg' },
+    { ten: 'Trà My', biet: '', cau: '', anh: 'anh/tra-my.jpg' },
+    { ten: 'An Nam', biet: '', cau: '', anh: 'anh/an-nam.jpg' },
     { ten: 'Kim Ngân', biet: '', cau: '', anh: 'anh/kim-ngan.jpg' },
     { ten: 'Nghĩa', biet: '', cau: '', anh: 'anh/nghia.jpg' },
-    { ten: 'Quang', biet: '', cau: '', anh: 'anh/quang.jpg' },
+    { ten: 'M. Nguyệt', biet: '', cau: '', anh: 'anh/m-nguyet.jpg' },
+    { ten: 'Phú', biet: 'N.1 LOL', cau: '', anh: 'anh/phu.jpg' },
+    { ten: 'Quân 9', biet: '', cau: '', anh: 'anh/quan-9.jpg' },
+    { ten: 'Quân 10', biet: '', cau: '', anh: 'anh/quan-10.jpg' },
+    { ten: 'Sang', biet: '', cau: '', anh: 'anh/sang.jpg' },
+    { ten: 'Thái', biet: '', cau: '', anh: 'anh/thai.jpg' },
+    { ten: 'Thắng', biet: '', cau: '', anh: 'anh/thang.jpg' },
     { ten: 'Thịnh', biet: '', cau: '', anh: 'anh/thinh.jpg' },
-    { ten: 'Q. Trang', biet: 'Cute số 1 thế giới', cau: '', anh: 'anh/q-trang.jpg' }
+    { ten: 'Q. Trang', biet: 'Cute số 1 thế giới', cau: '', anh: 'anh/q-trang.jpg' },
+    { ten: 'Tuấn', biet: '', cau: '', anh: 'anh/tuan.jpg' }
   ],
 
   // Thầy cô: { ten: 'Cô ...', mon: 'Chủ nhiệm, Ngữ văn', loi: 'Lời cảm ơn', anh: '' }
@@ -56,5 +84,5 @@ window.KY_YEU = {
   rsvp: false,     // xác nhận dự lễ cần máy chủ dữ liệu (bản sau)
 
   // Dòng nhắc ở cuối màn hình; để '' khi trang đã hoàn chỉnh
-  ghiChuCapNhat: 'Trang đang hoàn thiện: ảnh các bạn còn lại, thầy cô và kỷ niệm sẽ được cập nhật.'
+  ghiChuCapNhat: 'Trang đang hoàn thiện: thầy cô, kỷ niệm và ảnh tập thể sẽ được cập nhật.'
 };

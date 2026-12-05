@@ -516,6 +516,21 @@ body.che-xem .dau,body.che-xem .chan{display:none}
 .tw-chu-cai{display:grid;place-items:center;background:hsl(var(--h,200) 60% 84%);color:hsl(var(--h,200) 45% 26%);font-family:var(--f-ten);font-size:30px;font-weight:700}
 .tw-the-tv b{font-size:13px;line-height:1.25;font-weight:600}
 .tw-the-tv small{font-size:11.5px;color:var(--phu);line-height:1.2}
+/* thành viên kiểu thẻ ảnh: ảnh to khổ dọc, tên dưới ảnh */
+.tw-luoi-tv.tw-luoi-the{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:22px 14px;max-width:none}
+.tw-luoi-the .tw-the-anh{background:#fff;color:#2B2B2B;padding:7px 7px 10px;border-radius:4px;gap:5px;justify-content:flex-start;box-shadow:0 1px 2px rgba(0,0,0,.14),0 8px 18px rgba(0,0,0,.10);transition:transform .15s ease}
+.tw-luoi-the .tw-the-anh img,.tw-luoi-the .tw-the-anh .tw-chu-cai{width:100%;height:auto;aspect-ratio:4/5;border-radius:2px;border:0;box-shadow:none;object-fit:cover;display:block;background:#EDE7E0}
+.tw-luoi-the .tw-the-anh .tw-chu-cai{display:grid;font-size:44px}
+.tw-luoi-the .tw-the-anh b{font-family:var(--f-ten);font-size:16.5px;font-weight:600;line-height:1.25;margin-top:4px}
+.tw-luoi-the .tw-the-anh small{font-size:12px;color:#6B625B}
+@media (hover:hover){.tw-luoi-the .tw-the-anh:hover{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.tw-luoi-the .tw-the-anh{transition:none}}
+.tw-hop-tv{max-width:440px;padding:14px 14px 16px}
+.tw-hop-tv .tw-dong{background:rgba(255,255,255,.92);top:20px;right:20px;width:38px;height:38px;font-size:26px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.tw-tv-lon-the img{width:min(100%,calc(64vh * .8)) !important;height:auto !important;aspect-ratio:4/5;border-radius:6px !important;object-fit:cover;display:block;margin:0 auto 12px}
+.tw-tv-lon-the h3{font-family:var(--f-ten);font-size:24px;color:var(--nhan)}
+.tw-tv-dieu{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}
+.tw-tv-dieu .tw-nut{min-width:104px}
 .tw-the-tc{display:flex;gap:14px;text-align:left;background:var(--nen2);border:1px solid var(--vien);border-radius:var(--bo);padding:16px;margin:0 auto 12px;max-width:360px}
 .tw-the-tc img,.tw-the-tc .tw-chu-cai{width:62px;height:62px;flex:none;border-radius:50%;object-fit:cover;font-size:24px}
 .tw-the-tc h3{margin:0;font-family:var(--f-td);font-size:18px;color:var(--nhan);line-height:1.25}
@@ -657,7 +672,7 @@ body.che-xem .dau,body.che-xem .chan{display:none}
     </div>
     <div>
       <p>Hỗ trợ qua Zalo: <a href="tel:0934393404">0934.393.404</a></p>
-      <p class="chan-nho">Bản chạy thử v0.1.3. Dữ liệu đang lưu trên trình duyệt của máy này.</p>
+      <p class="chan-nho">Bản chạy thử v0.1.4. Dữ liệu đang lưu trên trình duyệt của máy này.</p>
     </div>
   </div>
 </footer>
@@ -3864,6 +3879,7 @@ var qrcode = function() {
       '<p class="tw-keo" aria-hidden="true">Kéo xuống</p></section>';
   }
 
+  function laThe(t) { return t.kieuThanhVien === 'the' || t.kieuThanhVien === true; }   // thành viên kiểu thẻ ảnh to
   function dungKyYeu(t, khach) {
     var sk = suKienDau(t), tv = t.thanhVien || [], tc = t.thayCo || [], kn = t.kyNiem || [];
     var am = sk && t.hienAm !== false ? LichAm.chuoiAm(sk.ngay) : '';
@@ -3873,8 +3889,8 @@ var qrcode = function() {
       (sk ? '<section class="tw-phan tw-ds-sk" data-sec="sukien">' + tieuDe(t, sk.ten || 'Lễ tri ân', sk.loiMoi || '') +
         demNguoc(sk) + theSuKien(t, sk, 0) + '</section>' : '') +
       (tv.length ? '<section class="tw-phan tw-tv" data-sec="thanhvien">' + tieuDe(t, 'Thành viên', tv.length + ' bạn, một tập thể') +
-        '<ul class="tw-luoi-tv">' + tv.map(function (m, i) {
-          return '<li><button type="button" class="tw-the-tv" data-tv="' + i + '">' +
+        '<ul class="tw-luoi-tv' + (laThe(t) ? ' tw-luoi-the' : '') + '">' + tv.map(function (m, i) {
+          return '<li><button type="button" class="tw-the-tv' + (laThe(t) ? ' tw-the-anh' : '') + '" data-tv="' + i + '" aria-label="Xem ảnh ' + e(m.ten) + '">' +
             (m.anh ? '<img src="' + e(anh(m.anh)) + '" alt="" loading="lazy">' : '<span class="tw-chu-cai" style="--h:' + ((i * 47) % 360) + '">' + e(chuCai(m.ten)) + '</span>') +
             '<b>' + e(m.ten) + '</b>' + (m.biet ? '<small>' + e(m.biet) + '</small>' : '') + '</button></li>';
         }).join('') + '</ul></section>' : '') +
@@ -3977,6 +3993,7 @@ var qrcode = function() {
       tw.addEventListener('keydown', function (ev) {
         if (ev.key === 'Escape' && !phu.hidden) dongPhu();
         if (!phu.hidden && phu.querySelector('.tw-anh-lon') && (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft')) xemAnh(viTriAnh + (ev.key === 'ArrowRight' ? 1 : -1));
+        else if (!phu.hidden && phu.querySelector('.tw-tv-lon') && (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft')) xemBan(viTriTv + (ev.key === 'ArrowRight' ? 1 : -1));
       });
 
       // album
@@ -3988,14 +4005,35 @@ var qrcode = function() {
       }
       phu.addEventListener('click', function (ev) { var b = ev.target.closest('[data-anh]'); if (b) xemAnh(viTriAnh + Number(b.getAttribute('data-anh'))); });
 
+      // xem từng bạn trong lớp, chuyển bạn trước / bạn sau
+      var viTriTv = 0;
+      function xemBan(i, nutGiu) {
+        var ds = t.thanhVien || []; if (!ds.length) return;
+        viTriTv = (i + ds.length) % ds.length; var m = ds[viTriTv], the = laThe(t);
+        moPhu('<div class="tw-tv-lon' + (the ? ' tw-tv-lon-the' : '') + '">' +
+          (m.anh ? '<img src="' + e(anh(m.anh)) + '" alt="Ảnh ' + e(m.ten) + '">' : '<span class="tw-chu-cai tw-chu-cai-lon" style="--h:' + ((viTriTv * 47) % 360) + '">' + e(chuCai(m.ten)) + '</span>') +
+          '<h3>' + e(m.ten) + '</h3>' + (m.biet ? '<p class="tw-nho">' + e(m.biet) + '</p>' : '') + (m.cau ? '<blockquote>' + nl(m.cau) + '</blockquote>' : '') + '</div>' +
+          (ds.length > 1 ? '<div class="tw-tv-dieu"><button type="button" class="tw-nut tw-nut-vien" data-ban="-1">Bạn trước</button>' +
+            '<span class="tw-nho">' + (viTriTv + 1) + ' / ' + ds.length + '</span><button type="button" class="tw-nut tw-nut-vien" data-ban="1">Bạn sau</button></div>' : ''),
+          the ? 'tw-hop-tv' : '');
+        if (nutGiu) { var n = phu.querySelector('[data-ban="' + nutGiu + '"]'); if (n) n.focus(); }
+      }
+      phu.addEventListener('click', function (ev) { var b = ev.target.closest('[data-ban]'); if (b) xemBan(viTriTv + Number(b.getAttribute('data-ban')), b.getAttribute('data-ban')); });
+      // vuốt ngang trên điện thoại để chuyển ảnh / chuyển bạn
+      var vuot = null;
+      phu.addEventListener('touchstart', function (ev) { var c = ev.changedTouches[0]; vuot = { x: c.clientX, y: c.clientY }; }, { passive: true });
+      phu.addEventListener('touchend', function (ev) {
+        if (!vuot) return; var c = ev.changedTouches[0], dx = c.clientX - vuot.x, dy = c.clientY - vuot.y; vuot = null;
+        if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        var buoc = dx < 0 ? 1 : -1;
+        if (phu.querySelector('.tw-tv-lon') && phu.querySelector('[data-ban]')) xemBan(viTriTv + buoc);
+        else if (phu.querySelector('.tw-anh-lon')) xemAnh(viTriAnh + buoc);
+      }, { passive: true });
+
       tw.addEventListener('click', function (ev) {
         var x;
         if ((x = ev.target.closest('[data-xem-anh]'))) xemAnh(Number(x.getAttribute('data-xem-anh')));
-        else if ((x = ev.target.closest('[data-tv]'))) {
-          var m = (t.thanhVien || [])[Number(x.getAttribute('data-tv'))]; if (!m) return;
-          moPhu('<div class="tw-tv-lon">' + (m.anh ? '<img src="' + e(anh(m.anh)) + '" alt="">' : '<span class="tw-chu-cai tw-chu-cai-lon" style="--h:' + ((Number(x.getAttribute('data-tv')) * 47) % 360) + '">' + e(chuCai(m.ten)) + '</span>') +
-            '<h3>' + e(m.ten) + '</h3>' + (m.biet ? '<p class="tw-nho">' + e(m.biet) + '</p>' : '') + (m.cau ? '<blockquote>' + nl(m.cau) + '</blockquote>' : '') + '</div>');
-        }
+        else if ((x = ev.target.closest('[data-tv]'))) xemBan(Number(x.getAttribute('data-tv')));
         else if ((x = ev.target.closest('[data-mung]'))) {
           var tk = t.mung[x.getAttribute('data-mung')] || {};
           var noi = 'Mung cuoi ' + ((t.chuRe || {}).ten || '') + ' ' + ((t.coDau || {}).ten || '');
@@ -4588,6 +4626,7 @@ var qrcode = function() {
     if (b === 'thanhvien') {
       var tv = t.thanhVien || [];
       h = '<h2>Thành viên</h2><p class="goi-y">' + tv.length + ' bạn. Bấm vào ảnh tròn để thêm ảnh từng bạn.</p>' +
+        congTac(t, 'kieuThanhVien', 'Hiện ảnh to, tên dưới ảnh', 'Hợp với ảnh chân dung. Tắt thì hiện ảnh tròn nhỏ.') +
         '<details class="nhom"><summary class="nhom-tieu" style="cursor:pointer">Dán cả danh sách lớp một lần</summary>' +
         '<label class="truong"><span>Mỗi dòng một bạn: Họ tên | Biệt danh | Câu nói</span><textarea rows="5" data-dan-ds placeholder="Nguyễn Văn A | A lớp trưởng | Hẹn gặp lại nhé"></textarea>' +
         '<small>Có thể dán thẳng từ Excel (ba cột). Biệt danh và câu nói không bắt buộc.</small></label>' +
