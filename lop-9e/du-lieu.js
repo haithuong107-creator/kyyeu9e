@@ -11,7 +11,7 @@ window.KY_YEU = {
   gvcn: '',
   khauHieu: 'Bốn năm, một lớp, cả một tuổi thơ.',
   loiNgo: 'Gửi những người bạn đã cùng nhau đi qua bốn năm cấp hai: trang này giữ lại tên, ảnh và những câu nói vu vơ của từng đứa, để sau này mở ra vẫn thấy lớp 9E còn nguyên.',
-  anhBia: 'mau:1:lop',
+  anhBia: 'anh/bia-ca-lop.jpg',   // ảnh ghép 46 bạn; có ảnh tập thể thật thì thay vào đây
 
   // Lễ tri ân, ra trường: đổi bat thành true và điền ngày giờ khi có lịch chính thức
   suKien: { bat: false, ten: 'Lễ tri ân và ra trường', ngay: '', gio: '', noi: '', diaChi: '', banDo: '', loiMoi: 'Thân mời bạn tới dự buổi lễ cuối cùng của lớp mình dưới mái trường.' },
@@ -21,6 +21,7 @@ window.KY_YEU = {
   // Ảnh ngày bé của các bạn, lấy từ bảng ảnh #E2327_THCSBINHMINH. Xếp theo tên.
   // Hiện kiểu thẻ ảnh (ảnh to, tên dưới ảnh). Muốn ảnh tròn nhỏ như cũ thì xoá dòng kieuThanhVien.
   kieuThanhVien: 'the',
+  anhNho: true,   // lưới ảnh dùng bản nhỏ trong thư mục nho/ cho nhẹ; thêm ảnh mới thì để false hoặc tạo cả bản nhỏ
   thanhVien: [
     { ten: 'An', biet: '', cau: '', anh: 'anh/an.jpg' },
     { ten: 'Phương Anh', biet: '', cau: '', anh: 'anh/phuong-anh.jpg' },
@@ -77,12 +78,59 @@ window.KY_YEU = {
   kyNiem: [],
 
   // Album: danh sách đường dẫn ảnh, ví dụ ['anh/lop-1.jpg', 'anh/lop-2.jpg']
-  album: ['mau:4:lop', 'mau:2', 'mau:5'],
+  // Album: ảnh bìa ghép 46 bạn, rồi 46 ảnh chụp bảng #E2327 (cùng thứ tự với danh sách thành viên)
+  album: ['anh/bia-ca-lop.jpg',
+    'anh/bang/01-an.jpg',
+    'anh/bang/02-phuong-anh.jpg',
+    'anh/bang/03-tuan-anh.jpg',
+    'anh/bang/04-g-bao.jpg',
+    'anh/bang/05-ngoc-bao.jpg',
+    'anh/bang/06-chau.jpg',
+    'anh/bang/07-chien.jpg',
+    'anh/bang/08-cuong.jpg',
+    'anh/bang/09-hai-dung.jpg',
+    'anh/bang/10-t-dung.jpg',
+    'anh/bang/11-a-duong.jpg',
+    'anh/bang/12-ha-duong.jpg',
+    'anh/bang/13-n-duong.jpg',
+    'anh/bang/14-k-ha.jpg',
+    'anh/bang/15-ngan-ha.jpg',
+    'anh/bang/16-minh-hai.jpg',
+    'anh/bang/17-n-hai.jpg',
+    'anh/bang/18-v-hai.jpg',
+    'anh/bang/19-n-hien.jpg',
+    'anh/bang/20-hiep.jpg',
+    'anh/bang/21-hieu.jpg',
+    'anh/bang/22-hoang.jpg',
+    'anh/bang/23-huyen.jpg',
+    'anh/bang/24-m-khanh.jpg',
+    'anh/bang/25-ngan-khanh.jpg',
+    'anh/bang/26-v-khanh.jpg',
+    'anh/bang/27-khoi.jpg',
+    'anh/bang/28-kiet.jpg',
+    'anh/bang/29-duc-lam.jpg',
+    'anh/bang/30-nhat-mai.jpg',
+    'anh/bang/31-tuan-minh.jpg',
+    'anh/bang/32-vu-minh.jpg',
+    'anh/bang/33-tra-my.jpg',
+    'anh/bang/34-an-nam.jpg',
+    'anh/bang/35-kim-ngan.jpg',
+    'anh/bang/36-nghia.jpg',
+    'anh/bang/37-m-nguyet.jpg',
+    'anh/bang/38-phu.jpg',
+    'anh/bang/39-quan-9.jpg',
+    'anh/bang/40-quan-10.jpg',
+    'anh/bang/41-sang.jpg',
+    'anh/bang/42-thai.jpg',
+    'anh/bang/43-thang.jpg',
+    'anh/bang/44-thinh.jpg',
+    'anh/bang/45-q-trang.jpg',
+    'anh/bang/46-tuan.jpg'],
 
   nhac: 'hoctro',
   luuBut: false,   // lưu bút chung cần máy chủ dữ liệu (bản sau)
   rsvp: false,     // xác nhận dự lễ cần máy chủ dữ liệu (bản sau)
 
   // Dòng nhắc ở cuối màn hình; để '' khi trang đã hoàn chỉnh
-  ghiChuCapNhat: 'Trang đang hoàn thiện: thầy cô, kỷ niệm và ảnh tập thể sẽ được cập nhật.'
+  ghiChuCapNhat: 'Trang đang hoàn thiện: thầy cô, kỷ niệm và lịch lễ tri ân sẽ được cập nhật.'
 };

@@ -672,7 +672,7 @@ body.che-xem .dau,body.che-xem .chan{display:none}
     </div>
     <div>
       <p>Hỗ trợ qua Zalo: <a href="tel:0934393404">0934.393.404</a></p>
-      <p class="chan-nho">Bản chạy thử v0.1.4. Dữ liệu đang lưu trên trình duyệt của máy này.</p>
+      <p class="chan-nho">Bản chạy thử v0.1.5. Dữ liệu đang lưu trên trình duyệt của máy này.</p>
     </div>
   </div>
 </footer>
@@ -3777,13 +3777,15 @@ var qrcode = function() {
       '</div></article>';
   }
 
+  // Ảnh nhỏ cho lưới: khi t.anhNho bật, tệp anh/x/ten.jpg hiện bản anh/x/nho/ten.jpg (bấm vào mới tải ảnh lớn)
+  function nho(t, k) { return t.anhNho && /^[\w-]+(\/[\w.-]+)*\.(jpe?g|png|webp)$/i.test(k || '') ? k.replace(/([^\/]+)$/, 'nho/$1') : k; }
   function album(t, tieu) {
     var ds = (t.album || []).filter(Boolean);
     if (!ds.length) return '';
     return '<section class="tw-phan tw-album" data-sec="album">' + tieuDe(t, tieu || 'Album ảnh') +
       (t.chuyenTinh && t.loai === 'cuoi' ? '<p class="tw-chuyen">' + nl(t.chuyenTinh) + '</p>' : '') +
       '<div class="tw-luoi-anh">' + ds.map(function (k, i) {
-        return '<button type="button" class="tw-o-anh" data-xem-anh="' + i + '" aria-label="Xem ảnh ' + (i + 1) + '"><img src="' + e(anh(k)) + '" alt="" loading="lazy"></button>';
+        return '<button type="button" class="tw-o-anh" data-xem-anh="' + i + '" aria-label="Xem ảnh ' + (i + 1) + '"><img src="' + e(anh(nho(t, k))) + '" alt="" loading="lazy"></button>';
       }).join('') + '</div></section>';
   }
 
@@ -3891,7 +3893,7 @@ var qrcode = function() {
       (tv.length ? '<section class="tw-phan tw-tv" data-sec="thanhvien">' + tieuDe(t, 'Thành viên', tv.length + ' bạn, một tập thể') +
         '<ul class="tw-luoi-tv' + (laThe(t) ? ' tw-luoi-the' : '') + '">' + tv.map(function (m, i) {
           return '<li><button type="button" class="tw-the-tv' + (laThe(t) ? ' tw-the-anh' : '') + '" data-tv="' + i + '" aria-label="Xem ảnh ' + e(m.ten) + '">' +
-            (m.anh ? '<img src="' + e(anh(m.anh)) + '" alt="" loading="lazy">' : '<span class="tw-chu-cai" style="--h:' + ((i * 47) % 360) + '">' + e(chuCai(m.ten)) + '</span>') +
+            (m.anh ? '<img src="' + e(anh(nho(t, m.anh))) + '" alt="" loading="lazy">' : '<span class="tw-chu-cai" style="--h:' + ((i * 47) % 360) + '">' + e(chuCai(m.ten)) + '</span>') +
             '<b>' + e(m.ten) + '</b>' + (m.biet ? '<small>' + e(m.biet) + '</small>' : '') + '</button></li>';
         }).join('') + '</ul></section>' : '') +
       (tc.length ? '<section class="tw-phan tw-tc" data-sec="thayco">' + tieuDe(t, 'Tri ân thầy cô') +
