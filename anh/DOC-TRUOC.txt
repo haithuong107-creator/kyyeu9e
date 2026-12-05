@@ -1,0 +1,1 @@
+Thư mục ảnh của lớp 9E. Tải ảnh vào đây (tên không dấu, ví dụ nguyen-van-a.jpg) rồi ghi đường dẫn anh/ten-anh.jpg trong du-lieu.js.
