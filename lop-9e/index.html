@@ -312,7 +312,9 @@
 body{margin:0;background:#2A1A18;font-family:'Be Vietnam Pro',system-ui,sans-serif}
 .xem-thiep{position:fixed;inset:0;display:flex;justify-content:center;background:radial-gradient(circle at 50% 0,#C8302B 0,#2A1A18 75%)}
 .xem-thiep>.tw{width:100%;max-width:480px;height:100%;box-shadow:0 0 60px rgba(0,0,0,.35)}
-.dang-cap-nhat{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:50;background:rgba(43,43,43,.88);color:#fff;font-size:13px;padding:7px 14px;border-radius:999px;max-width:min(300px,calc(100vw - 120px));text-align:center;line-height:1.35}
+.dang-cap-nhat{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:50;background:rgba(43,43,43,.88);color:#fff;font-size:13px;padding:7px 14px;border-radius:999px;max-width:min(300px,calc(100vw - 120px));text-align:center;line-height:1.35;animation:an-nhac .6s ease 7s forwards;pointer-events:none}
+@keyframes an-nhac{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.dang-cap-nhat{animation-duration:.01s}}
 .loi-tai{color:#fff;text-align:center;padding:40px 20px;font-size:16px}
 </style>
 </head>

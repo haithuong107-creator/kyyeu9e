@@ -5,7 +5,7 @@
    Nhạc (nhac): 'hoctro' (vui tươi), 'diu' (dịu êm), 'canon', hoặc 'tat' để tắt. */
 window.KY_YEU = {
   mau: 'phuong-do',
-  truong: 'Trường THCS (tên trường)',
+  truong: 'Trường THCS Bình Minh',
   lop: '9E',
   nienKhoa: '2023 – 2027',
   gvcn: '',
@@ -18,7 +18,29 @@ window.KY_YEU = {
   hienAm: true,
 
   // Mỗi bạn một dòng: { ten: 'Họ tên', biet: 'Biệt danh', cau: 'Câu nói', anh: 'anh/ten-file.jpg' }
-  thanhVien: [],
+  // Ảnh ngày bé của các bạn, lấy từ bảng ảnh #E2327_THCSBINHMINH. Xếp theo tên.
+  thanhVien: [
+    { ten: 'G. Bảo', biet: '', cau: '', anh: 'anh/g-bao.jpg' },
+    { ten: 'Ngọc Bảo', biet: '', cau: '', anh: 'anh/ngoc-bao.jpg' },
+    { ten: 'Chiến', biet: '', cau: '', anh: 'anh/chien.jpg' },
+    { ten: 'Hà Dương', biet: '', cau: '', anh: 'anh/ha-duong.jpg' },
+    { ten: 'Ngân Hà', biet: '', cau: '', anh: 'anh/ngan-ha.jpg' },
+    { ten: 'N. Hải', biet: '', cau: '', anh: 'anh/n-hai.jpg' },
+    { ten: 'V. Hải', biet: '', cau: '', anh: 'anh/v-hai.jpg' },
+    { ten: 'N. Hiền', biet: '', cau: '', anh: 'anh/n-hien.jpg' },
+    { ten: 'Hiệp', biet: '', cau: '', anh: 'anh/hiep.jpg' },
+    { ten: 'Hiếu', biet: '', cau: '', anh: 'anh/hieu.jpg' },
+    { ten: 'Hoàng', biet: '', cau: '', anh: 'anh/hoang.jpg' },
+    { ten: 'Huyền', biet: '', cau: '', anh: 'anh/huyen.jpg' },
+    { ten: 'Ngân Khánh', biet: '', cau: '', anh: 'anh/ngan-khanh.jpg' },
+    { ten: 'Đức Lâm', biet: '', cau: '', anh: 'anh/duc-lam.jpg' },
+    { ten: 'Nhật Mai', biet: '', cau: '', anh: 'anh/nhat-mai.jpg' },
+    { ten: 'Kim Ngân', biet: '', cau: '', anh: 'anh/kim-ngan.jpg' },
+    { ten: 'Nghĩa', biet: '', cau: '', anh: 'anh/nghia.jpg' },
+    { ten: 'Quang', biet: '', cau: '', anh: 'anh/quang.jpg' },
+    { ten: 'Thịnh', biet: '', cau: '', anh: 'anh/thinh.jpg' },
+    { ten: 'Q. Trang', biet: 'Cute số 1 thế giới', cau: '', anh: 'anh/q-trang.jpg' }
+  ],
 
   // Thầy cô: { ten: 'Cô ...', mon: 'Chủ nhiệm, Ngữ văn', loi: 'Lời cảm ơn', anh: '' }
   thayCo: [],
@@ -34,5 +56,5 @@ window.KY_YEU = {
   rsvp: false,     // xác nhận dự lễ cần máy chủ dữ liệu (bản sau)
 
   // Dòng nhắc ở cuối màn hình; để '' khi trang đã hoàn chỉnh
-  ghiChuCapNhat: 'Trang đang hoàn thiện: ảnh và danh sách lớp 9E sẽ được cập nhật.'
+  ghiChuCapNhat: 'Trang đang hoàn thiện: ảnh các bạn còn lại, thầy cô và kỷ niệm sẽ được cập nhật.'
 };

@@ -4,7 +4,7 @@ Web làm thiệp cưới và kỷ yếu lớp online. Máy Tính Hoàng Hải, Z
 
 Địa chỉ: https://haithuong107-creator.github.io/kyyeu9e/
 
-Bản chạy thử v0.1.2. Thiệp làm ra đang lưu trên trình duyệt của máy đã làm thiệp, nên mở link thiệp ở máy khác sẽ chưa thấy. Phần lưu thiệp trên mạng sẽ có ở bản sau.
+Bản chạy thử v0.1.3. Thiệp làm ra đang lưu trên trình duyệt của máy đã làm thiệp, nên mở link thiệp ở máy khác sẽ chưa thấy. Phần lưu thiệp trên mạng sẽ có ở bản sau.
 
 ## Tệp
 
